@@ -8,5 +8,8 @@ build:
 build/dotfiles: build
 	cd build && rm -rf dotfiles && git clone --depth=1 https://github.com/charlie0129/dotfiles.git
 
+build/slime-dev: build
+	cd build && rm -rf slime-dev && git clone https://dev.aminer.cn/ipo/slime-dev.git
+	
 ubuntu%: build/dotfiles
 	docker build --progress=plain -f $@.dockerfile -t $(DOCKER_REPO):$(DOCKER_TAG_PREFIX)$@ .
